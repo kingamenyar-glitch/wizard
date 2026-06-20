@@ -4,11 +4,14 @@
  * seam. Behavior is unchanged from when this lived inline in `linear.ts`.
  */
 
-import { getUI } from '../../../../ui';
-import { getLogFilePath, logToFile } from '../../../../utils/debug';
-import { detectNodePackageManagers } from '../../../detection/package-manager';
-import { initializeAgent, runAgent as executeAgent } from '../../agent-interface';
-import { sessionToOptions } from '../shared/bootstrap';
+import { getUI } from '@ui';
+import { getLogFilePath, logToFile } from '@utils/debug';
+import { detectNodePackageManagers } from '@lib/detection/package-manager';
+import {
+  initializeAgent,
+  runAgent as executeAgent,
+} from '@lib/agent/agent-interface';
+import { sessionToOptions } from '@lib/agent/runner/shared/bootstrap';
 import type { AgentBackend, AgentResult, BackendRunInputs } from './types';
 
 export const anthropicBackend: AgentBackend = {

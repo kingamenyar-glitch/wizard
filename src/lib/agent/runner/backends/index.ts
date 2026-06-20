@@ -5,8 +5,8 @@
  * telemetry and the log file attribute the run to a backend.
  */
 
-import { WIZARD_RUNNER_FLAG_KEY } from '../../../constants';
-import { logToFile } from '../../../../utils/debug';
+import { WIZARD_RUNNER_FLAG_KEY } from '@lib/constants';
+import { logToFile } from '@utils/debug';
 import { anthropicBackend } from './anthropic';
 import type { AgentBackend } from './types';
 
@@ -29,8 +29,6 @@ export function selectBackend(
       break;
   }
 
-  logToFile(
-    `[runner] wizard-runner=${variant ?? '(unset)'} → ${backend.name}`,
-  );
+  logToFile(`[runner] wizard-runner=${variant ?? '(unset)'} → ${backend.name}`);
   return backend;
 }

@@ -9,12 +9,15 @@
  * challenger. `selectBackend(flags)` resolves `wizard-runner` to one of them.
  */
 
-import type { WizardSession } from '../../../wizard-session';
-import type { ProgramConfig } from '../../../programs/program-step';
-import type { SpinnerHandle } from '../../../../ui';
-import type { WizardAskBridge } from '../../../wizard-ask-bridge';
-import type { AgentErrorType } from '../../agent-interface';
-import type { ProgramRun, BootstrapResult } from '../shared/types';
+import type { WizardSession } from '@lib/wizard-session';
+import type { ProgramConfig } from '@lib/programs/program-step';
+import type { SpinnerHandle } from '@ui';
+import type { WizardAskBridge } from '@lib/wizard-ask-bridge';
+import type { AgentErrorType } from '@lib/agent/agent-interface';
+import type {
+  ProgramRun,
+  BootstrapResult,
+} from '@lib/agent/runner/shared/types';
 
 /** The benchmark/telemetry hook threaded through a run, if enabled. */
 export interface RunMiddleware {
