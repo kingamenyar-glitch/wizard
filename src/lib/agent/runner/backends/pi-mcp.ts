@@ -17,7 +17,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createJiti } from 'jiti';
-import { logToFile } from '../../../../utils/debug';
+import { logToFile } from '@utils/debug';
 
 const MCP_TOKEN_ENV = 'POSTHOG_MCP_TOKEN';
 /**
