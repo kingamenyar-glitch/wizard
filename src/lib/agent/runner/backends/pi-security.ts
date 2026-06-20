@@ -12,10 +12,10 @@
  * extension installed (see pi-subagent.ts), so a child cannot escape it.
  */
 
-import { wizardCanUseTool } from '../../agent-interface';
-import { scan, type HookPhase, type ToolTarget } from '../../../yara-scanner';
-import { isWizardDocumentationPath } from '../../../yara-hooks';
-import { logToFile } from '../../../../utils/debug';
+import { wizardCanUseTool } from '@lib/agent/agent-interface';
+import { scan, type HookPhase, type ToolTarget } from '@lib/yara-scanner';
+import { isWizardDocumentationPath } from '@lib/yara-hooks';
+import { logToFile } from '@utils/debug';
 
 /** Runaway backstop: hard cap on tool calls per (sub)agent session. */
 export const MAX_TOOL_CALLS = 250;
@@ -184,7 +184,10 @@ export function createSecurityExtension(ctx: ToolGateContext = {}): {
     pi.on('tool_call', (event) => {
       // A latched post-scan violation blocks everything that follows.
       if (state.criticalViolation) {
-        return { block: true, reason: 'Run terminated by a security violation.' };
+        return {
+          block: true,
+          reason: 'Run terminated by a security violation.',
+        };
       }
       state.toolCalls += 1;
       if (state.toolCalls > MAX_TOOL_CALLS) {
@@ -238,10 +241,10 @@ export function createSecurityExtension(ctx: ToolGateContext = {}): {
 export interface PiExtensionApiLike {
   on(
     event: 'tool_call',
-    handler: (event: {
-      toolName: string;
-      input?: Record<string, unknown>;
-    }) => { block?: boolean; reason?: string },
+    handler: (event: { toolName: string; input?: Record<string, unknown> }) => {
+      block?: boolean;
+      reason?: string;
+    },
   ): void;
   on(
     event: 'tool_result',
