@@ -16,14 +16,14 @@ import path from 'path';
 import { Type } from 'typebox';
 import { defineTool } from '@earendil-works/pi-coding-agent';
 import type { ToolDefinition } from '@earendil-works/pi-coding-agent';
-import { logToFile } from '../../../../utils/debug';
+import { logToFile } from '@utils/debug';
 import {
   fetchSkillMenu,
   installSkillById,
   mergeEnvValues,
   parseEnvKeys,
   resolveEnvPath,
-} from '../../../wizard-tools';
+} from '@lib/wizard-tools';
 
 function text(s: string): { content: [{ type: 'text'; text: string }]; details: unknown } {
   return { content: [{ type: 'text', text: s }], details: {} };
