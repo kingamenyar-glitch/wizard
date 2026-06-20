@@ -16,7 +16,7 @@
 import { Type } from 'typebox';
 import { defineTool } from '@earendil-works/pi-coding-agent';
 import type { ToolDefinition } from '@earendil-works/pi-coding-agent';
-import { logToFile } from '../../../../utils/debug';
+import { logToFile } from '@utils/debug';
 
 /** Read-only built-ins a subagent may use; bash is still allowlist-fenced. */
 const SUBAGENT_TOOLS = ['read', 'grep', 'find', 'ls', 'bash'];

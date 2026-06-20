@@ -9,7 +9,7 @@
 import { Type } from 'typebox';
 import { defineTool } from '@earendil-works/pi-coding-agent';
 import type { ToolDefinition } from '@earendil-works/pi-coding-agent';
-import { getUI } from '../../../../ui';
+import { getUI } from '@ui';
 
 export type TaskStatus = 'pending' | 'in_progress' | 'completed';
 export interface TaskEntry {
