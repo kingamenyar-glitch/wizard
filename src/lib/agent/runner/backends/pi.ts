@@ -12,15 +12,15 @@
  * follow-ups (#525, #524 skills) — v1 uses pi's built-in coding tools.
  */
 
-import { getUI } from '../../../../ui';
-import { logToFile } from '../../../../utils/debug';
-import { getLlmGatewayUrlFromHost } from '../../../../utils/urls';
+import { getUI } from '@ui';
+import { logToFile } from '@utils/debug';
+import { getLlmGatewayUrlFromHost } from '@utils/urls';
 import {
   POSTHOG_FLAG_HEADER_PREFIX,
   POSTHOG_PROPERTY_HEADER_PREFIX,
-} from '../../../constants';
-import { AgentErrorType } from '../../agent-interface';
-import { getWizardCommandments } from '../../commandments';
+} from '@lib/constants';
+import { AgentErrorType } from '@lib/agent/agent-interface';
+import { getWizardCommandments } from '@lib/agent/commandments';
 import type { AgentBackend, AgentResult, BackendRunInputs } from './types';
 
 /** Provider + model registered on the in-memory registry for this run. */
@@ -143,7 +143,10 @@ export const piBackend: AgentBackend = {
           case 'tool_execution_end': {
             if (event.isError) {
               logToFile(
-                `[pi] ✗ ${event.toolName}: ${String(event.result).slice(0, 300)}`,
+                `[pi] ✗ ${event.toolName}: ${String(event.result).slice(
+                  0,
+                  300,
+                )}`,
               );
             }
             break;
